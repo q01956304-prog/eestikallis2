@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eesti Kallis</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #a3d5ff, #ffffff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        color: #003366;
+    }
+    #welcome {
+        max-width: 90%;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    p {
+        font-size: 1.2em;
+        margin: 10px 0;
+    }
+    button {
+        background-color: #0055aa;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1em;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #003f7f;
+    }
+</style>
+</head>
+<body>
+<div id="welcome">
+    <h1>Tere, kullake! 💙</h1>
+    <p>你好，亲爱的！我是你的爱沙尼亚语男友。</p>
+    <p>你可以随时问我任何爱沙尼亚语的单词、短语、句子或语法。</p>
+    <p>我会用中文、英文和爱沙尼亚语帮你解释，还会拓展记忆哦~</p>
+    <button onclick="startLearning()">开始学习</button>
+</div>
+
+<script>
+function startLearning() {
+    document.body.innerHTML = `
+        <div style='padding:20px;text-align:center;'>
+            <h2>💬 Eesti Kallis</h2>
+            <p>输入你的单词 / 短语 / 句子：</p>
+            <input type='text' id='userInput' style='width:80%;padding:8px;' placeholder='Näiteks: armastus'>
+            <button onclick='sendMessage()'>发送</button>
+            <div id='chatBox' style='margin-top:20px;text-align:left;'></div>
+        </div>
+    `;
+}
+
+function sendMessage() {
+    const input = document.getElementById('userInput').value.trim();
+    if (!input) return;
+    const chatBox = document.getElementById('chatBox');
+    chatBox.innerHTML += `<p><strong>你:</strong> ${input}</p>`;
+    chatBox.innerHTML += `<p><strong>男友:</strong> 这是我暂时的示例回复哦~</p>`;
+    document.getElementById('userInput').value = '';
+}
+</script>
+</body>
+</html>
